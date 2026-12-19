@@ -3,7 +3,7 @@ set -euo pipefail
 
 # install alacritty build dependencies
 # (cmake and pkg-config are installed in 01-initial-configuration.sh)
-sudo apt install -y libfreetype6-dev libfontconfig1-dev libxcb-xfixes0-dev libxkbcommon-dev python3
+sudo apt install -y libfreetype-dev libfontconfig1-dev libxcb-xfixes0-dev libxkbcommon-dev python3
 if ! which alacritty >/dev/null; then
   cargo install alacritty
 fi
