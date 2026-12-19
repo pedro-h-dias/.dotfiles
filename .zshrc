@@ -86,9 +86,17 @@ fpath+=${ZSH_CUSTOM:-~/.oh-my-zsh}/custom/plugins/zsh-completions/src
 source "$HOME/.cargo/env"
 
 # pyenv configuration
+# Shims are set up eagerly so the active Python version resolves, but the
+# heavier full init (shell function, completions, rehash) is deferred to the
+# first `pyenv` call to keep shell startup fast.
 export PYENV_ROOT="$HOME/.pyenv"
 command -v pyenv >/dev/null || export PATH="$PYENV_ROOT/bin:$PATH"
-eval "$(pyenv init -)"
+eval "$(pyenv init --path)"
+pyenv() {
+  unset -f pyenv
+  eval "$(command pyenv init -)"
+  pyenv "$@"
+}
 
 # You may need to manually set your language environment
 # export LANG=en_US.UTF-8
@@ -119,11 +127,20 @@ alias ps="procs"
 autoload -U +X bashcompinit && bashcompinit
 complete -o nospace -C /usr/bin/terraform terraform
 
-export PATH=/home/locutor/.local/bin:$PATH
+export PATH="$HOME/.local/bin:$PATH"
 
 # OCI CLI autocomplete (installed with pipx; the glob survives Python version changes)
 for _oci_ac in ~/.local/share/pipx/venvs/oci-cli/lib/python3*/site-packages/oci_cli/bin/oci_autocomplete.sh(N); do source "$_oci_ac"; done; unset _oci_ac
 
+# nvm (lazy-loaded): sourcing nvm.sh on every shell is slow, so stubs source it
+# on the first nvm/node/npm/npx call and then re-dispatch to the real command.
 export NVM_DIR="$HOME/.nvm"
-[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
-[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+_load_nvm() {
+  unset -f nvm node npm npx _load_nvm
+  [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
+  [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+}
+nvm()  { _load_nvm; nvm "$@"; }
+node() { _load_nvm; node "$@"; }
+npm()  { _load_nvm; npm "$@"; }
+npx()  { _load_nvm; npx "$@"; }

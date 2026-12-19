@@ -1,4 +1,5 @@
-#!/bin/bash
+#!/usr/bin/env bash
+set -euo pipefail
 
 # install spotify
 sudo snap install spotify
@@ -14,4 +15,4 @@ sudo snap install bitwarden
 
 # TODO: configure neovim
 # install neovim
-sudo apt install neovim
+sudo apt install -y neovim

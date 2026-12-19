@@ -1,3 +1,5 @@
+#!/usr/bin/env bash
+set -euo pipefail
 
 # install pipx (isolated installs for python cli tools)
 sudo apt install -y pipx
@@ -15,8 +17,9 @@ curl https://pyenv.run | bash
 
 # install dependencies for building python versions
 # https://github.com/pyenv/pyenv/wiki#suggested-build-environment
-sudo apt install build-essential libssl-dev zlib1g-dev \
-  libbz2-dev libreadline-dev libsqlite3-dev curl \
+# (build-essential and curl are installed in 01-initial-configuration.sh)
+sudo apt install -y libssl-dev zlib1g-dev \
+  libbz2-dev libreadline-dev libsqlite3-dev \
   libncurses-dev xz-utils tk-dev libxml2-dev \
   libxmlsec1-dev libffi-dev liblzma-dev
 
@@ -31,7 +34,8 @@ nvm install --lts
 curl -fsSL https://claude.ai/install.sh | bash
 
 # install docker
-curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo gpg --dearmor -o /etc/apt/keyrings/docker.gpg
+sudo install -m 0755 -d /etc/apt/keyrings
+curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo gpg --yes --dearmor -o /etc/apt/keyrings/docker.gpg
 echo \
   "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.gpg] https://download.docker.com/linux/ubuntu \
   $(lsb_release -cs) stable" | sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
@@ -40,10 +44,13 @@ sudo apt install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin d
 
 # TODO: Run the Docker daemon as a non-root user (Rootless mode)
 # BODY: https://docs.docker.com/engine/security/rootless/
-# post install steps for docker
-sudo groupadd docker
-sudo usermod -aG docker $USER
-newgrp docker
+# post install steps for docker (idempotent: the docker package may already
+# create the group). NOTE: do NOT run `newgrp docker` here -- it replaces the
+# current shell and would abort the rest of this script (terraform, oci). Group
+# membership takes effect on next login instead.
+getent group docker >/dev/null || sudo groupadd docker
+sudo usermod -aG docker "$USER"
+echo ">>> Log out and back in (or run 'newgrp docker') to use docker without sudo."
 
 # install terraform
 curl -fsSl https://apt.releases.hashicorp.com/gpg | sudo gpg --dearmor -o /usr/share/keyrings/hashicorp-archive-keyring.gpg

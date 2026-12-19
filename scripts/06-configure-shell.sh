@@ -1,14 +1,23 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
 # install zsh
 sudo apt install zsh -y
-chsh -s $(which zsh)
+# --- interactive: chsh prompts for your password ---
+chsh -s "$(which zsh)"
 
 # install oh-my-zsh
-sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
+# RUNZSH=no stops the installer from exec'ing a new zsh at the end (which would
+# abort the rest of this script); CHSH=no because we already ran chsh above.
+# --keep-zshrc / --unattended leave our symlinked .zshrc alone.
+RUNZSH=no CHSH=no sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)" "" --unattended --keep-zshrc
 
-# install zsh plugins
-git clone https://github.com/zsh-users/zsh-autosuggestions ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-autosuggestions
-git clone https://github.com/zsh-users/zsh-completions ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-completions
-git clone https://github.com/zsh-users/zsh-syntax-highlighting ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-syntax-highlighting
+# install zsh plugins (idempotent: skip clone if already present)
+ZSH_CUSTOM="${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}"
+for repo in zsh-users/zsh-autosuggestions zsh-users/zsh-completions zsh-users/zsh-syntax-highlighting; do
+  dest="$ZSH_CUSTOM/plugins/${repo##*/}"
+  [ -d "$dest" ] || git clone "https://github.com/$repo" "$dest"
+done
 
 # install rust tools
 cargo install eza bat procs
