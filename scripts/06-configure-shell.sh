@@ -11,7 +11,7 @@ git clone https://github.com/zsh-users/zsh-completions ${ZSH_CUSTOM:-~/.oh-my-zs
 git clone https://github.com/zsh-users/zsh-syntax-highlighting ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-syntax-highlighting
 
 # install rust tools
-cargo install exa bat procs
+cargo install eza bat procs
 
 # TODO: configure nerd-fonts
 # # install nerd-fonts

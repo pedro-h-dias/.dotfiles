@@ -84,7 +84,6 @@ source $HOME/.profile
 # export MANPATH="/usr/local/man:$MANPATH"
 fpath+=${ZSH_CUSTOM:-~/.oh-my-zsh}/custom/plugins/zsh-completions/src
 source "$HOME/.cargo/env"
-export PATH="/home/locutor/.local/bin:$PATH"
 
 # pyenv configuration
 export PYENV_ROOT="$HOME/.pyenv"
@@ -112,8 +111,8 @@ fi
 # Example aliases
 # alias zshconfig="mate ~/.zshrc"
 # alias ohmyzsh="mate ~/.oh-my-zsh"
-alias ls="exa --group-directories-first"
-alias la="exa -lha --group-directories-first"
+alias ls="eza --group-directories-first"
+alias la="eza -lha --group-directories-first"
 alias cat="bat"
 alias ps="procs"
 
@@ -122,8 +121,9 @@ complete -o nospace -C /usr/bin/terraform terraform
 
 export PATH=/home/locutor/.local/bin:$PATH
 
-[[ -e "/home/locutor/.local/lib/oracle-cli/lib/python3.10/site-packages/oci_cli/bin/oci_autocomplete.sh" ]] && source "/home/locutor/.local/lib/oracle-cli/lib/python3.10/site-packages/oci_cli/bin/oci_autocomplete.sh"
+# OCI CLI autocomplete (installed with pipx; the glob survives Python version changes)
+for _oci_ac in ~/.local/share/pipx/venvs/oci-cli/lib/python3*/site-packages/oci_cli/bin/oci_autocomplete.sh(N); do source "$_oci_ac"; done; unset _oci_ac
 
-function cursor {
-    /opt/cursor/Cursor-1.1.7-x86_64.AppImage $@
-}
+export NVM_DIR="$HOME/.nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
+[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
