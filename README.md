@@ -23,8 +23,9 @@ bash bootstrap.sh
 
 This runs steps 1-8 below. Two steps pause for input:
 
-- **Step 2** – `ssh-keygen` asks for a passphrase, then prints your public key.
-  Add it to <https://github.com/settings/keys> before pushing.
+- **Step 2** – `ssh-keygen` asks for a passphrase, then `gh auth login` runs a
+  one-time GitHub login (browser / device code). The public key is uploaded to
+  your account automatically after that.
 - **Step 4** – `gcloud init` prompts for login and project selection.
 
 After it finishes, **log out and back in** so the zsh login shell and the
@@ -35,7 +36,7 @@ You can also run any script on its own.
 ### Installation Steps
 
 1. `scripts/01-initial-configuration.sh`: updates, build tools, Rust (+ cargo-update)
-2. `scripts/02-configure-ssh.sh`: GitHub SSH key and `ssh/config` link
+2. `scripts/02-configure-ssh.sh`: GitHub SSH key, `ssh/config` link, gh CLI key upload
 3. `scripts/03-configure-git.sh`: git and `.gitconfig` link
 4. `scripts/04-configure-work-env.sh`: VS Code, Google Cloud CLI, pgAdmin, DBeaver, Java
 5. `scripts/05-configure-terminal.sh`: Alacritty, tmux and their config links

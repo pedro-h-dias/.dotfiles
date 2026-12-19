@@ -9,7 +9,7 @@
 # it any time after the initial setup.
 #
 # Two steps pause for input (they are labelled "interactive" in their scripts):
-#   02 - ssh-keygen passphrase, then add the printed key to GitHub
+#   02 - ssh-keygen passphrase, then a one-time `gh auth login`
 #   04 - gcloud init (login / project selection)
 set -euo pipefail
 
@@ -38,5 +38,4 @@ done
 echo
 echo "All setup scripts completed."
 echo "Reminders:"
-echo "  - Add ~/.ssh/github.pub to https://github.com/settings/keys (see step 02 output)."
 echo "  - Log out and back in for the zsh shell and docker group to take effect."
