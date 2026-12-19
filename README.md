@@ -21,13 +21,11 @@ Run everything in order with the orchestrator:
 bash bootstrap.sh
 ```
 
-This runs steps 1-8 below. A few steps pause for input:
+This runs steps 1-8 below. Two steps pause for input:
 
 - **Step 2** – `ssh-keygen` asks for a passphrase, then prints your public key.
   Add it to <https://github.com/settings/keys> before pushing.
 - **Step 4** – `gcloud init` prompts for login and project selection.
-- **Steps 5/6** – `chsh` asks for your password; step 5 asks you to pick the
-  default terminal emulator.
 
 After it finishes, **log out and back in** so the zsh login shell and the
 `docker` group membership take effect.

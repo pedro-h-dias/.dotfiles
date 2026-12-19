@@ -16,8 +16,7 @@ ln -sf ~/.dotfiles/alacritty.toml ~/.config/alacritty/
 
 # set alacritty as default terminal
 sudo update-alternatives --install /usr/bin/x-terminal-emulator x-terminal-emulator "$HOME/.cargo/bin/alacritty" 50
-# --- interactive: prompts you to pick the default terminal emulator ---
-sudo update-alternatives --config x-terminal-emulator
+sudo update-alternatives --set x-terminal-emulator "$HOME/.cargo/bin/alacritty"
 
 # create desktop entry for alacritty
 rm -rf alacritty

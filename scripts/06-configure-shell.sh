@@ -3,8 +3,8 @@ set -euo pipefail
 
 # install zsh
 sudo apt install zsh -y
-# --- interactive: chsh prompts for your password ---
-chsh -s "$(which zsh)"
+# run chsh as root to avoid the interactive password prompt
+sudo chsh -s "$(which zsh)" "$USER"
 
 # install oh-my-zsh
 # RUNZSH=no stops the installer from exec'ing a new zsh at the end (which would

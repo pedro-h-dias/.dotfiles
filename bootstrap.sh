@@ -8,11 +8,9 @@
 # 00-update.sh is intentionally NOT run here -- it is the recurring updater, run
 # it any time after the initial setup.
 #
-# Some steps pause for input (they are labelled "interactive" in their scripts):
+# Two steps pause for input (they are labelled "interactive" in their scripts):
 #   02 - ssh-keygen passphrase, then add the printed key to GitHub
 #   04 - gcloud init (login / project selection)
-#   05 - chsh password (via 06), default terminal selection
-#   06 - chsh password
 set -euo pipefail
 
 DOTFILES_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
